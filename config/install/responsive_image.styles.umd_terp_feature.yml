@@ -1,0 +1,23 @@
+uuid: 2981e1ae-dfe2-456a-8995-5063baef1a32
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.umd_terp_feature_lg
+    - image.style.umd_terp_feature_md
+    - image.style.umd_terp_feature_sm
+id: umd_terp_feature
+label: 'UMD Terp Feature'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: "(min-width: 1290px) 700px,\r\n(min-width: 851px) 50vw,\r\n100vw"
+      sizes_image_styles:
+        - umd_terp_feature_lg
+        - umd_terp_feature_md
+        - umd_terp_feature_sm
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: umd_terp_feature_md

@@ -63,3 +63,58 @@ function ut_feature_field_widget_single_element_paragraphs_form_alter(&$element,
     $element['ut_feature_tips']['#markup'] = $markup;
   }
 }
+
+
+/**
+ * Implements hook_preprocess_paragraph__ut_feature().
+ * Adds responsive images for Features
+ */
+function ut_feature_preprocess_paragraph__ut_feature(array &$variables) {
+  $variables['feature_image'] = NULL;
+
+  $paragraph = $variables['paragraph'];
+
+
+  if (
+    !$paragraph->hasField('field_ut_feature_image') 
+    || $paragraph->get('field_ut_feature_image')->isEmpty()) {
+    return;
+  }
+
+  $media = $paragraph->get('field_ut_feature_image')->entity;
+
+  if (
+    !$media 
+    || !$media->hasField('field_media_image') 
+    || $media->get('field_media_image')->isEmpty()) {
+    return;
+  }
+
+  $image_item = $media->get('field_media_image')->first();
+  $file = $image_item->entity;
+
+  if (!$file) {
+    return;
+  }
+
+  $variables['feature_image'] = [
+    '#theme' => 'responsive_image',
+    '#responsive_image_style_id' => 'umd_terp_feature',
+    '#uri' => $file->getFileUri(),
+    '#attributes' => [
+      'slot' => 'image',
+      'alt' => $image_item->alt ?? '',
+      'loading' => 'lazy',
+      'decoding' => 'async',
+    ],
+  ];
+
+  $variables['feature_image']['#cache'] = [
+    'tags' => array_merge(
+      $paragraph->getCacheTags(),
+      $media->getCacheTags(),
+      $file->getCacheTags()
+    ),
+    'contexts' => $paragraph->getCacheContexts(),
+  ];
+}

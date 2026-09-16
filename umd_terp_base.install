@@ -278,3 +278,10 @@ function umd_terp_base_update_8009() {
     }
   }
 }
+/**
+ * Install responsive image styles for Feature paragraphs.
+ */
+function umd_terp_base_update_8010() {
+  \Drupal::service('config.installer')
+    ->installDefaultConfig('module', 'umd_terp_base');
+}

@@ -1,0 +1,22 @@
+uuid: 6da85f0e-80f8-4f4b-898c-902fcae4f74d
+langcode: en
+status: true
+dependencies: {  }
+name: umd_terp_feature_sm
+label: 'UMD Terp Feature Small'
+effects:
+  b1a29686-b044-48a3-b400-a8542c99f36b:
+    uuid: b1a29686-b044-48a3-b400-a8542c99f36b
+    id: image_scale
+    weight: 1
+    data:
+      width: 480
+      height: null
+      upscale: false
+  a2cf7ce0-8d90-4183-a824-9673b687708c:
+    uuid: a2cf7ce0-8d90-4183-a824-9673b687708c
+    id: image_convert
+    weight: 2
+    data:
+      extension: jpg
+pipeline: __default__
