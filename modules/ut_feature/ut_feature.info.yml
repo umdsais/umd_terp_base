@@ -8,3 +8,4 @@ package: UMD.EDU
 dependencies:
   - paragraphs
   - umd_terp_base
+  - responsive_image

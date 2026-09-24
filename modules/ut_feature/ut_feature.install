@@ -190,3 +190,10 @@ function ut_feature_update_8003() {
   }
 
 }
+
+/**
+ * Enable responsive_image, required by the Feature paragraph's image markup.
+ */
+function ut_feature_update_8006() {
+  \Drupal::service('module_installer')->install(['responsive_image']);
+}

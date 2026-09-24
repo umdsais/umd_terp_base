@@ -1,3 +1,25 @@
+11.1.11
+======
+- `ut_feature`: Added `responsive_image` to the module's own `dependencies` (it was only declared on the parent `umd_terp_base` module), since `ut_feature.module` themes the Feature image with `'#theme' => 'responsive_image'` and silently renders nothing if that module isn't enabled.
+- `ut_feature`: Added update hook `8006` to install/enable `responsive_image` on sites already running `ut_feature` that haven't picked up the dependency.
+- Verified the `umd_terp_feature` responsive image style and its `umd_terp_feature_lg/md/sm` image styles ship as default config in `umd_terp_base`'s own `config/install/` (installed automatically via the `umd_terp_base` dependency chain, and imported for existing sites via update hook `8010`).
+
+11.1.10
+======
+- `ut_feature`: Updated the Feature paragraph to render its image with a `responsive_image` style (`umd_terp_feature`, with `umd_terp_feature_lg/md/sm` image styles) instead of a single fixed image style.
+
+11.1.9
+======
+- `ut_card`: Fixed Card image style issues introduced in 11.1.8.
+
+11.1.8
+======
+- `ut_card`: Added 2-column and 3-column Card image styles to fix image upscaling.
+
+11.1.7
+======
+- `ut_alert`: Removed the link wrapper from the Alert title field.
+
 11.1.6
 ======
 - Update hook 8009 creates all UMDDL-prefixed image styles and sets backend display formatters for all relevant paragraph bundles.
