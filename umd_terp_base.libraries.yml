@@ -3,3 +3,4 @@ element-hash-open:
     js/element-hash-open.js: {}
   dependencies:
     - core/drupal
+    - core/once

@@ -1,8 +1,13 @@
+11.1.12
+======
+- `element-hash-open`: Added missing `core/once` library dependency and explicitly injected `once` into `js/element-hash-open.js`. This fixes hash-linked accordion/tab items failing to open when `once()` was unavailable on the page.
+- `element-hash-open`: Added defensive handling for invalid URL hash selectors to prevent JavaScript errors from malformed fragment identifiers.
+
 11.1.11
 ======
 - `ut_feature`: Added `responsive_image` to the module's own `dependencies` (it was only declared on the parent `umd_terp_base` module), since `ut_feature.module` themes the Feature image with `'#theme' => 'responsive_image'` and silently renders nothing if that module isn't enabled.
 - `ut_feature`: Added update hook `8006` to install/enable `responsive_image` on sites already running `ut_feature` that haven't picked up the dependency.
-- Verified the `umd_terp_feature` responsive image style and its `umd_terp_feature_lg/md/sm` image styles ship as default config in `umd_terp_base`'s own `config/install/` (installed automatically via the `umd_terp_base` dependency chain, and imported for existing sites via update hook `8010`).
+- Verified the `umd_terp_feature` responsive image style and its `umd_terp_feature_lg/md/sm` image styles ship as default configuration in `umd_terp_base`'s own `config/install/` (installed automatically via the `umd_terp_base` dependency chain, and imported for existing sites via update hook `8010`).
 
 11.1.10
 ======
@@ -23,8 +28,7 @@
 11.1.6
 ======
 - Update hook 8009 creates all UMDDL-prefixed image styles and sets backend display formatters for all relevant paragraph bundles.
-- Paragraph templates and backend config are now fully aligned to use the new image styles.
-- All code and config changes are present and synced in both the repo and Lando webroot.
+- Paragraph templates and backend configuration are now fully aligned to use the new image styles.
 - Legacy `optimized` image style references were removed from the updated paragraph template set in this release pass.
 - Caches rebuilt and validated after changes.
 
@@ -33,7 +37,7 @@
 - `ut_feature`: Replaced `maryland` theme option with `light` (Light Gray overlay). Update hook `8005` migrates any existing `maryland` values to `white` and updates the field's allowed values.
 - `ut_images`: Replaced `umd-text-rich-advanced` class with `editor-content` in `paragraph--ut-image-with-text.html.twig` to prevent web-styles-library from overriding paragraph text color to grey (`#454545`).
 - `ut_stats`: Changed `slot="stat"` wrapper from `<div>` to `<p>` in `paragraph--ut-stat.html.twig` to satisfy `umd-element-stat` slot validation (`div` is not an allowed element).
-- `element-hash-open`: Fixed `once is not a function` error by removing `once` from the `attach()` parameter list; `once` is a Drupal global and must not be declared as a parameter.
+- `element-hash-open`: Fixed incorrect use of `once` as a Drupal behavior `attach()` parameter. `once()` should be called directly and not supplied via the behavior callback signature.
 
 11.1.4
 ======
@@ -360,7 +364,7 @@
 =====
 - Accordion and tabs dependencies
 - Minor doc edits
-- Move config into umd_terp_base module
+- Move configuration into umd_terp_base module
 
 8.1.5
 =====
@@ -368,8 +372,8 @@
 
 8.1.4
 =====
-- Add paragraphs configs
-- Add content type configs
+- Add paragraphs configurations
+- Add content type configurations
 
 8.1.3
 =====

@@ -15,26 +15,44 @@
  * Also responds to hashchange events, so in-page anchor links work as well.
  */
 
-(function (Drupal) {
+(function (Drupal, once) {
   'use strict';
 
   function openElementFromHash() {
     const hash = window.location.hash;
-    if (!hash) return;
 
-    const target = document.querySelector(hash);
-    if (!target) return;
+    if (!hash) {
+      return;
+    }
+
+    let target;
+
+    try {
+      target = document.querySelector(hash);
+    }
+    catch (e) {
+      return;
+    }
+
+    if (!target) {
+      return;
+    }
 
     target.setAttribute('data-visual-open', 'true');
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
   }
 
   Drupal.behaviors.umdElementHashOpen = {
-    attach(context, settings) {
+    attach(context) {
       once('umd-element-hash-open', 'html', context).forEach(() => {
         openElementFromHash();
         window.addEventListener('hashchange', openElementFromHash);
       });
-    },
+    }
   };
-}(Drupal));
+
+}(Drupal, once));
