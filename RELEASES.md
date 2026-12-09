@@ -1,3 +1,8 @@
+11.1.13
+======
+- `umd_terp_content_types`: The shipped Basic Page default display now lists the Hide sidebar field (`field_umdt_ct_hide_sidebar`) as hidden instead of an output field, so new installs no longer have a layout-only field enabled for display. This only affects new installs. Existing sites keep their stored display configuration, and no update hook is included.
+- Works together with `umd_terp` 11.1.26, which removes layout-only fields from rendered node content for every content type and applies Hide sidebar on any content type that has the field. Sites that added the Hide sidebar field to other content types (for example Article) and show it in Manage display need the theme update to stop "On" or "Off" printing after the content; disabling the field in that content type's display is a stopgap.
+
 11.1.12
 ======
 - `element-hash-open`: Added missing `core/once` library dependency and explicitly injected `once` into `js/element-hash-open.js`. This fixes hash-linked accordion/tab items failing to open when `once()` was unavailable on the page.
